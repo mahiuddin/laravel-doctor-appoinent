@@ -9,6 +9,8 @@ use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 use App\Models\PatientProfile;
 use App\Models\DoctorProfile;
+use App\Models\FeeChangeLog;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class User extends Authenticatable
 {
@@ -57,5 +59,10 @@ class User extends Authenticatable
     public function doctorProfile()
     {
         return $this->hasOne(DoctorProfile::class);
+    }
+
+    public function feeChanges(): HasMany
+    {
+        return $this->hasMany(FeeChangeLog::class, 'changed_by');
     }
 }
