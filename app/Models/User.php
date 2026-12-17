@@ -65,4 +65,12 @@ class User extends Authenticatable
     {
         return $this->hasMany(FeeChangeLog::class, 'changed_by');
     }
+
+    public function createdAppointmentSchedules(): HasMany
+    {
+        return $this->hasMany(
+            AppointmentSchedule::class,
+            'created_by'
+        );
+    }
 }

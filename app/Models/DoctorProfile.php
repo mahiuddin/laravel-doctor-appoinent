@@ -28,4 +28,8 @@ class DoctorProfile extends Model
     {
         return $this->hasMany(Chamber::class);
     }
+    public function appointmentSchedules(): HasMany
+    {
+        return $this->hasMany(AppointmentSchedule::class);
+    }
 }

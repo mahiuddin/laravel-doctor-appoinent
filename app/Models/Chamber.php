@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Chamber extends Model
 {
@@ -27,5 +28,10 @@ class Chamber extends Model
     public function doctorProfile(): BelongsTo
     {
         return $this->belongsTo(DoctorProfile::class);
+    }
+
+    public function appointmentSchedules(): HasMany
+    {
+        return $this->hasMany(AppointmentSchedule::class);
     }
 }
